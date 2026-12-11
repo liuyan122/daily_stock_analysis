@@ -34,7 +34,7 @@ jobs:
     steps:
       - name: 🔒 检查敏感文件修改
         id: check_sensitive
-        uses: actions/github-script@v8
+        uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd # v8
         env:
           PR_NUMBER: ${{ github.event.pull_request.number || inputs.pr_number }}
         with:
@@ -85,7 +85,7 @@ jobs:
 
     steps:
       - name: 📥 检出可信主分支脚本
-        uses: actions/checkout@v5
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
           ref: ${{ github.event.repository.default_branch }}
           sparse-checkout: |
@@ -96,7 +96,7 @@ jobs:
           persist-credentials: false
 
       - name: 🐍 设置 Python
-        uses: actions/setup-python@v6
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
         with:
           python-version: '3.11'
 
@@ -118,7 +118,7 @@ jobs:
         run: python main-scripts/.github/scripts/ai_review.py
 
       - name: 📤 上传审查结果
-        uses: actions/upload-artifact@v6
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         if: always()
         with:
           retention-days: 7
@@ -137,7 +137,7 @@ jobs:
 
     steps:
       - name: 🏷️ 添加标签
-        uses: actions/github-script@v8
+        uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd # v8
         env:
           PR_NUMBER: ${{ github.event.pull_request.number || inputs.pr_number }}
         with:
@@ -202,7 +202,7 @@ jobs:
 
     steps:
       - name: 📥 下载 AI 审查结果
-        uses: actions/download-artifact@v7
+        uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
         if: needs.ai-review.result == 'success'
         continue-on-error: true
         with:
@@ -210,7 +210,7 @@ jobs:
           path: .
 
       - name: 💬 生成审查报告
-        uses: actions/github-script@v8
+        uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd # v8
         env:
           PR_NUMBER: ${{ github.event.pull_request.number || inputs.pr_number }}
           AI_REVIEW_RESULT: ${{ needs.ai-review.result }}
